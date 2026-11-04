@@ -2,6 +2,7 @@
 #include <initializer_list>
 
 #define MEM_STEP 15
+
 template <typename T>
 class TVector;
 template <typename T>

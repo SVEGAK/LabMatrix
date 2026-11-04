@@ -92,9 +92,9 @@ TEST(ClassMemData, can_is_empty) {
 TEST(ClassMemData, can_is_full) {
     TMemData<double> md2 = { 1.0, 2.0, 3.0 };
     md2.clear_memory();
-    EXPECT_EQ(md2.size(), 3);
-    EXPECT_EQ(md2.capacity(), 3);
-    EXPECT_TRUE(md2.is_full());
+    EXPECT_EQ(md2.size(), 0);
+    EXPECT_EQ(md2.capacity(), 0);
+    EXPECT_FALSE(md2.is_full());
 }
 
 TEST(ClassMemData, can_set_memory_for_empty) {
