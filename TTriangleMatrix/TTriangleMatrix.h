@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "TMathVector.h"
+#include "../LabMatrix/TMathVector.h"
 template <typename T>
 class TTriangleMatrix : private TMathVector<TMathVector<T>> {
  public:
@@ -19,20 +19,8 @@ class TTriangleMatrix : private TMathVector<TMathVector<T>> {
   TTriangleMatrix& operator=(const TTriangleMatrix& other) = default;
   TTriangleMatrix& operator=(TTriangleMatrix&& other) noexcept = default;
 
-  // умножение на скаляр
-  TTriangleMatrix<T>& operator*=(double val);
-  TTriangleMatrix<T> operator*(double val) const;
-
   // умножение матрицы на матрицу
   TTriangleMatrix<T> operator*(const TTriangleMatrix<T>& other) const;
-
-  // сложение
-  TTriangleMatrix<T>& operator+=(const TTriangleMatrix<T>& other);
-  TTriangleMatrix<T> operator+(const TTriangleMatrix<T>& other) const;
-
-  // вычитание
-  TTriangleMatrix<T>& operator-=(const TTriangleMatrix<T>& other);
-  TTriangleMatrix<T> operator-(const TTriangleMatrix<T>& other) const;
 
   // оператор доступа к элементу
   T& operator()(size_t row, size_t col);
@@ -129,20 +117,6 @@ TTriangleMatrix<T>::TTriangleMatrix(size_t rows, size_t columns, T** data) {
   }
   this->shrink_to_fit();
 }
-
-template <typename T>
-TTriangleMatrix<T>& TTriangleMatrix<T>::operator*=(double val) {
-  TMathVector<TMathVector<T>>::operator*=(val);
-  return *this;
-}
-
-template <typename T>
-TTriangleMatrix<T> TTriangleMatrix<T>::operator*(double val) const {
-  TTriangleMatrix<T> copy(*this);
-  copy *= val;
-  return copy;
-}
-
 template <typename T>
 inline TTriangleMatrix<T> TTriangleMatrix<T>::operator*(
     const TTriangleMatrix<T>& other) const {
@@ -164,44 +138,6 @@ inline TTriangleMatrix<T> TTriangleMatrix<T>::operator*(
   }
   return result;
 }
-
-template <typename T>
-TTriangleMatrix<T>& TTriangleMatrix<T>::operator+=(
-    const TTriangleMatrix<T>& other) {
-  // Проверяем, что размеры матриц совпадают
-  if (this->size() != other.size()) {
-    throw std::invalid_argument("Matrix dimensions must match.");
-  }
-  TMathVector<TMathVector<T>>::operator+=(other);
-  return *this;
-}
-
-template <typename T>
-TTriangleMatrix<T> TTriangleMatrix<T>::operator+(
-    const TTriangleMatrix<T>& other) const {
-  TTriangleMatrix<T> copy(*this);
-  copy += other;
-  return copy;
-}
-
-template <typename T>
-TTriangleMatrix<T>& TTriangleMatrix<T>::operator-=(
-    const TTriangleMatrix<T>& other) {
-  if (this->size() != other.size()) {
-    throw std::invalid_argument("Matrix dimensions must match.");
-  }
-  TMathVector<TMathVector<T>>::operator-=(other);
-  return *this;
-}
-
-template <typename T>
-TTriangleMatrix<T> TTriangleMatrix<T>::operator-(
-    const TTriangleMatrix<T>& other) const {
-  TTriangleMatrix<T> copy(*this);
-  copy -= other;
-  return copy;
-}
-
 template <typename T>
 T& TTriangleMatrix<T>::operator()(size_t row, size_t col) {
   if (row >= getRows() || col >= getCols()) {

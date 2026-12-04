@@ -3,7 +3,7 @@
 
 #include <sstream>
 
-#include "TMathVector.h"
+#include "../LabMatrix/TMathVector.h"
 
 TEST(TMathVector, constructors_maintain_size_equals_capacity) {
   TMathVector<double> v1(5);

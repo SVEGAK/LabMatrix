@@ -1,7 +1,7 @@
 #include "pch.h"
 
 #ifdef VECTOR_TESTS
-#include "TVector.h"
+#include "../LabMatrix/TVector.h"
 
 TEST(ClassVector, can_create_with_default_constructor) {
   TVector<double> v1;

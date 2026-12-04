@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <string>
 
-#include "TMemData.h"
+#include "../LabMatrix/TMemData.h"
 
 template <typename T>
 class TVector {

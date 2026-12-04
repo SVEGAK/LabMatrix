@@ -3,8 +3,8 @@
 #include <exception>
 #include <initializer_list>
 
-#include "TMemData.h"
-#include "TVector.h"
+#include "../LabMatrix/TMemData.h"
+#include "../LabMatrix/TVector.h"
 
 template <typename T>
 class TMathVector : public TVector<T> {

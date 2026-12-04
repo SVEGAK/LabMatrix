@@ -2,10 +2,10 @@
 #include <exception>
 #include <iostream>
 
-#include "TMathVector.h"
+#include "../LabMatrix/TMathVector.h"
 
 template <typename Q>
-class TMatrix : public TMathVector<TMathVector<Q>> {  // Прямоугольная матрица
+class TMatrix : private TMathVector<TMathVector<Q>> {  // Прямоугольная матрица
  public:
   TMatrix(size_t rows = 0,
           size_t columns =
@@ -38,20 +38,12 @@ class TMatrix : public TMathVector<TMathVector<Q>> {  // Прямоугольн�
       default;  // конструктор с move-семантикой
   ~TMatrix() = default;
 
-  // умножение на скаляр
-  TMatrix<Q>& operator*=(double val);
-  TMatrix<Q> operator*(double val) const;
+  using TMathVector<TMathVector<Q>>::size;
+  using TMathVector<TMathVector<Q>>::capacity;
+  using TMathVector<TMathVector<Q>>::shrink_to_fit;
 
   // умножение матрицы на матрицу
   TMatrix<Q> operator*(const TMatrix<Q>& other) const;
-
-  // сложение
-  TMatrix<Q>& operator+=(const TMatrix<Q>& other);
-  TMatrix<Q> operator+(const TMatrix<Q>& other) const;
-
-  // вычитание
-  TMatrix<Q>& operator-=(const TMatrix<Q>& other);
-  TMatrix<Q> operator-(const TMatrix<Q>& other) const;
 
   // Операторы присваивания
   TMatrix& operator=(const TMatrix<Q>& other) = default;
@@ -116,19 +108,6 @@ TMatrix<Q>::TMatrix(size_t rows, size_t columns, Q** data)
 }
 
 template <typename Q>
-TMatrix<Q>& TMatrix<Q>::operator*=(double val) {
-  TMathVector<TMathVector<Q>>::operator*=(val);
-  return *this;
-}
-
-template <typename Q>
-TMatrix<Q> TMatrix<Q>::operator*(double val) const {
-  TMatrix<Q> result = *this;
-  result *= val;
-  return result;
-}
-
-template <typename Q>
 TMatrix<Q> TMatrix<Q>::operator*(const TMatrix<Q>& other) const {
   if (this->getCols() != other.getRows()) {
     throw std::logic_error(
@@ -146,49 +125,6 @@ TMatrix<Q> TMatrix<Q>::operator*(const TMatrix<Q>& other) const {
       result(res_row, res_col) = sum;
     }
   }
-  return result;
-}
-
-template <typename Q>
-TMatrix<Q>& TMatrix<Q>::operator+=(const TMatrix<Q>& other) {
-  if ((this->getCols() != other.getCols()) ||
-      (this->getRows() != other.getRows())) {
-    throw std::logic_error(
-        "Left operand rows and columns count ought to be equal right operand.");
-  }
-  for (size_t row = 0; row < this->getRows(); row++) {
-    for (size_t col = 0; col < this->getCols(); col++) {
-      (*this)(row, col) += other(row, col);
-    }
-  }
-  return (*this);
-}
-template <typename Q>
-inline TMatrix<Q> TMatrix<Q>::operator+(const TMatrix<Q>& other) const {
-  TMatrix<Q> result((*this));
-  result += other;
-  return result;
-}
-
-template <typename Q>
-inline TMatrix<Q>& TMatrix<Q>::operator-=(const TMatrix<Q>& other) {
-  if ((this->getCols() != other.getCols()) ||
-      (this->getRows() != other.getRows())) {
-    throw std::logic_error(
-        "Left operand rows and columns count ought to be equal right operand.");
-  }
-  for (size_t row = 0; row < this->getRows(); row++) {
-    for (size_t col = 0; col < this->getCols(); col++) {
-      (*this)(row, col) -= other(row, col);
-    }
-  }
-  return (*this);
-}
-
-template <typename Q>
-inline TMatrix<Q> TMatrix<Q>::operator-(const TMatrix<Q>& other) const {
-  TMatrix<Q> result((*this));
-  result -= other;
   return result;
 }
 

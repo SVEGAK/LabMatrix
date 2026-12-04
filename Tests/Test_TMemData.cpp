@@ -3,7 +3,7 @@
 #ifdef MEMDATA_TESTS
 #include <iostream>
 
-#include "TMemData.h"
+#include "../LabMatrix/TMemData.h"
 
 TEST(FunctionsForMemData, calculate_capacity) {
   // Создаём объект с ненулевым размером, чтобы проверить ветку size <= _size

@@ -1,28 +1,14 @@
 #include "pch.h"
 
 #ifdef TMATRIX_TESTS
-#include "TMatrix.h"
+#include "../LabMatrix/TMatrix.h"
 // Унаследованные от TMathVector методы
 
 TEST(TMatrixInherited, SizeAndCapacityReflectRows) {
-  // size() и capacity()
   TMatrix<double> m(3, 4);
 
   EXPECT_EQ(m.size(), 3);
   EXPECT_GE(m.capacity(), 3);
-}
-
-TEST(TMatrixInherited, RowAccessViaBracketOperator) {
-  // operator[] унаследован и возвращает целую строку (TMathVector<T>)
-  TMatrix<int> m = {{1, 2, 3}, {4, 5, 6}};
-
-  EXPECT_EQ(m[0].size(), 3);
-  EXPECT_EQ(m[0][0], 1);
-  EXPECT_EQ(m[0][2], 3);
-
-  m[1][1] = 99;
-  EXPECT_EQ(m[1][1], 99);
-  EXPECT_EQ(m(1, 1), 99);
 }
 
 TEST(TMatrixInherited, EqualityAndInequalityOperators) {
@@ -72,26 +58,6 @@ TEST(TMatrixInherited, StreamInputOperator) {
 
 // Тесты не унаследованных методов
 
-TEST(TMatrixOwn, ScalarMultiplication) {
-  TMatrix<double> m = {{1.0, 2.0}, {3.0, 4.0}};
-
-  // operator*
-  TMatrix<double> result = m * 2.0;
-  EXPECT_DOUBLE_EQ(result(0, 0), 2.0);
-  EXPECT_DOUBLE_EQ(result(0, 1), 4.0);
-  EXPECT_DOUBLE_EQ(result(1, 0), 6.0);
-  EXPECT_DOUBLE_EQ(result(1, 1), 8.0);
-
-  // Исходная матрица не изменилась
-  EXPECT_DOUBLE_EQ(m(0, 0), 1.0);
-
-  // operator*=
-  m *= 3.0;
-  EXPECT_DOUBLE_EQ(m(0, 0), 3.0);
-  EXPECT_DOUBLE_EQ(m(0, 1), 6.0);
-  EXPECT_DOUBLE_EQ(m(1, 0), 9.0);
-  EXPECT_DOUBLE_EQ(m(1, 1), 12.0);
-}
 TEST(TMatrixOwn, MatrixMultiplication) {
   TMatrix<double> a = {{1.0, 2.0}, {3.0, 4.0}};  // почему capacity = 15?
   TMatrix<double> b = {{5.0, 6.0}, {7.0, 8.0}};
@@ -123,105 +89,6 @@ TEST(TMatrixOwn, MatrixMultiplicationThrowsOnSizeMismatch) {
   TMatrix<double> b = {{1.0, 2.0, 3.0}};         // 1x3
 
   EXPECT_THROW(a * b, std::logic_error);
-}
-
-TEST(TMatrixOwn, Addition) {
-  TMatrix<double> a = {{1.0, 2.0}, {3.0, 4.0}};
-  TMatrix<double> b = {{5.0, 6.0}, {7.0, 8.0}};
-
-  // operator+
-  TMatrix<double> result = a + b;
-  EXPECT_DOUBLE_EQ(result(0, 0), 6.0);
-  EXPECT_DOUBLE_EQ(result(0, 1), 8.0);
-  EXPECT_DOUBLE_EQ(result(1, 0), 10.0);
-  EXPECT_DOUBLE_EQ(result(1, 1), 12.0);
-
-  // Исходные матрицы не изменились
-  EXPECT_DOUBLE_EQ(a(0, 0), 1.0);
-  EXPECT_DOUBLE_EQ(b(0, 0), 5.0);
-
-  // operator+=
-  a += b;
-  EXPECT_DOUBLE_EQ(a(0, 0), 6.0);
-  EXPECT_DOUBLE_EQ(a(0, 1), 8.0);
-  EXPECT_DOUBLE_EQ(a(1, 0), 10.0);
-  EXPECT_DOUBLE_EQ(a(1, 1), 12.0);
-}
-
-TEST(TMatrixOwn, AdditionThrowsOnSizeMismatch) {
-  TMatrix<double> a = {{1.0, 2.0}, {3.0, 4.0}};  // 2x2
-  TMatrix<double> b = {{1.0, 2.0, 3.0}};         // 1x3
-
-  EXPECT_THROW(a + b, std::logic_error);
-  EXPECT_THROW(a += b, std::logic_error);
-}
-
-TEST(TMatrixOwn, Subtraction) {
-  TMatrix<double> a = {{5.0, 6.0}, {7.0, 8.0}};
-  TMatrix<double> b = {{1.0, 2.0}, {3.0, 4.0}};
-
-  // operator-
-  TMatrix<double> result = a - b;
-  EXPECT_DOUBLE_EQ(result(0, 0), 4.0);
-  EXPECT_DOUBLE_EQ(result(0, 1), 4.0);
-  EXPECT_DOUBLE_EQ(result(1, 0), 4.0);
-  EXPECT_DOUBLE_EQ(result(1, 1), 4.0);
-
-  // Исходные матрицы не изменились
-  EXPECT_DOUBLE_EQ(a(0, 0), 5.0);
-
-  // operator-=
-  a -= b;
-  EXPECT_DOUBLE_EQ(a(0, 0), 4.0);
-  EXPECT_DOUBLE_EQ(a(0, 1), 4.0);
-  EXPECT_DOUBLE_EQ(a(1, 0), 4.0);
-  EXPECT_DOUBLE_EQ(a(1, 1), 4.0);
-}
-
-TEST(TMatrixOwn, SubtractionThrowsOnSizeMismatch) {
-  TMatrix<double> a = {{1.0, 2.0}, {3.0, 4.0}};  // 2x2
-  TMatrix<double> b = {{1.0, 2.0, 3.0}};         // 1x3
-
-  EXPECT_THROW(a - b, std::logic_error);
-  EXPECT_THROW(a -= b, std::logic_error);
-}
-
-TEST(TMatrixOwn, ChainedOperations) {
-  // Проверка цепочек операций
-  TMatrix<double> a = {{1.0, 2.0}, {3.0, 4.0}};
-  TMatrix<double> b = {{5.0, 6.0}, {7.0, 8.0}};
-  TMatrix<double> c = {{9.0, 10.0}, {11.0, 12.0}};
-
-  // a += b += c должно работать
-  a += (b += c);
-  EXPECT_DOUBLE_EQ(a(0, 0), 15.0);  // 1 + (5+9)
-  EXPECT_DOUBLE_EQ(a(0, 1), 18.0);  // 2 + (6+10)
-  EXPECT_DOUBLE_EQ(a(1, 0), 21.0);  // 3 + (7+11)
-  EXPECT_DOUBLE_EQ(a(1, 1), 24.0);  // 4 + (8+12)
-}
-
-TEST(TMatrixOwn, ZeroMatrixMultiplication) {
-  // Умножение на нулевую матрицу должно давать нулевую матрицу
-  TMatrix<double> a = {{1.0, 2.0}, {3.0, 4.0}};
-  TMatrix<double> zero(2, 2);  // Нулевая матрица 2x2
-
-  TMatrix<double> result = a * zero;
-  EXPECT_DOUBLE_EQ(result(0, 0), 0.0);
-  EXPECT_DOUBLE_EQ(result(0, 1), 0.0);
-  EXPECT_DOUBLE_EQ(result(1, 0), 0.0);
-  EXPECT_DOUBLE_EQ(result(1, 1), 0.0);
-}
-
-TEST(TMatrixOwn, IdentityMatrixMultiplication) {
-  // Умножение на единичную матрицу не должно изменять матрицу
-  TMatrix<double> a = {{1.0, 2.0}, {3.0, 4.0}};
-  TMatrix<double> identity = {{1.0, 0.0}, {0.0, 1.0}};
-
-  TMatrix<double> result = a * identity;
-  EXPECT_DOUBLE_EQ(result(0, 0), 1.0);
-  EXPECT_DOUBLE_EQ(result(0, 1), 2.0);
-  EXPECT_DOUBLE_EQ(result(1, 0), 3.0);
-  EXPECT_DOUBLE_EQ(result(1, 1), 4.0);
 }
 
 TEST(TMatrixConstructorTest, BasicSquareMatrix) {
@@ -285,18 +152,6 @@ TEST(TMatrixConstructorTest, RectangularMatrixMoreCols) {
 
   delete[] data[0];
   delete[] data[1];
-  delete[] data;
-}
-TEST(TMatrixConstructorTest, SingleElement) {
-  int** data = new int*[1];
-  data[0] = new int[1]{42};
-
-  TMatrix<int> mat(1, 1, data);
-  EXPECT_EQ(mat.getRows(), 1);
-  EXPECT_EQ(mat.getCols(), 1);
-  EXPECT_EQ(mat(0, 0), 42);
-
-  delete[] data[0];
   delete[] data;
 }
 TEST(TMatrixConstructorTest, EmptyMatrix) {

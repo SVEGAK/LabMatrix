@@ -1,7 +1,7 @@
 #include "pch.h"
 
 #ifdef TTRIANGLEMATRIX_TESTS
-#include "TTriangleMatrix.h"
+#include "../LabMatrix/TTriangleMatrix.h"
 
 TEST(TTriangleMatrixConstructors, SizeConstructorAndGetters) {
   // Квадратная матрица
@@ -90,7 +90,8 @@ TEST(TTriangleMatrixConstructors, RawArrayConstructor) {
   delete[] data;
 }
 
-TEST(TTriangleMatrixCore, GettersAndInheritedMethods) {
+TEST(TTriangleMatrixCore,
+     GettersAndInheritedMethods) {  // Перенесенное через using
   TTriangleMatrix<int> mat(3, 3);
 
   EXPECT_EQ(mat.getRows(), 3);
@@ -133,48 +134,6 @@ TEST(TTriangleMatrixCore, ElementAccessAndExceptions) {
   EXPECT_EQ(mat(1, 0), 0);
   EXPECT_EQ(mat(2, 1), 0);
 }
-
-TEST(TTriangleMatrixMath, ScalarArithmetic) {
-  TTriangleMatrix<int> mat({{1, 2}, {0, 3}});
-
-  mat *= 2;
-  EXPECT_EQ(mat(0, 0), 2);
-  EXPECT_EQ(mat(0, 1), 4);
-  EXPECT_EQ(mat(1, 1), 6);
-
-  TTriangleMatrix<int> mat2 = mat * 3;
-  EXPECT_EQ(mat2(0, 0), 6);
-  EXPECT_EQ(mat2(0, 1), 12);
-  EXPECT_EQ(mat2(1, 1), 18);
-
-  EXPECT_EQ(mat(0, 0), 2);
-}
-
-TEST(TTriangleMatrixMath, AdditionAndSubtraction) {
-  TTriangleMatrix<int> A({{1, 2}, {0, 3}});
-  TTriangleMatrix<int> B({{10, 20}, {0, 30}});
-
-  A += B;
-  EXPECT_EQ(A(0, 0), 11);
-  EXPECT_EQ(A(0, 1), 22);
-  EXPECT_EQ(A(1, 1), 33);
-
-  A -= B;
-  EXPECT_EQ(A(0, 0), 1);
-  EXPECT_EQ(A(1, 1), 3);
-
-  TTriangleMatrix<int> C = A + B;
-  EXPECT_EQ(C(0, 0), 11);
-
-  TTriangleMatrix<int> D = B - A;
-  EXPECT_EQ(D(0, 0), 9);
-  EXPECT_EQ(D(1, 1), 27);
-
-  TTriangleMatrix<int> E(3, 3);
-  EXPECT_THROW(A += E, std::invalid_argument);
-  EXPECT_THROW(A - E, std::invalid_argument);
-}
-
 TEST(TTriangleMatrixMath, MatrixMultiplication) {
   TTriangleMatrix<int> A({{1, 2}, {0, 3}});
   TTriangleMatrix<int> B({{4, 5}, {0, 6}});

@@ -8,6 +8,6 @@
 #define PCH_H
 
 // Добавьте сюда заголовочные файлы для предварительной компиляции
-#include "TMemData.h"
+#include "../LabMatrix/TMemData.h"
 
 #endif //PCH_H
