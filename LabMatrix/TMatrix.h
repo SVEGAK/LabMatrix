@@ -7,7 +7,7 @@
 template <typename Q>
 class TMatrix : public TMathVector<TMathVector<Q>> {  // Прямоугольная матрица
  public:
-  TMatrix(size_t rows = 0, size_t columns = 0) {
+  explicit TMatrix(size_t rows = 0, size_t columns = 0) {
     for (size_t i = 0; i < rows; ++i) {
       this->push_back(TMathVector<Q>(columns));
     }
@@ -31,7 +31,11 @@ class TMatrix : public TMathVector<TMathVector<Q>> {  // Прямоугольн�
   TMatrix(const TMatrix<Q>& other) = default;  // конструктор копирования
   TMatrix(TMatrix<Q>&& other) noexcept =
       default;  // конструктор с move-семантикой
+  TMatrix(const TMathVector<TMathVector<Q>>& other)
+      : TMathVector<TMathVector<Q>>(other) {}
   ~TMatrix() = default;
+
+  using TMathVector<TMathVector<Q>>::operator*;
 
   // умножение матрицы на матрицу
   TMatrix<Q> operator*(const TMatrix<Q>& other) const;
