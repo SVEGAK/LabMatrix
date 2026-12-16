@@ -10,4 +10,4 @@
 // Добавьте сюда заголовочные файлы для предварительной компиляции
 #include "TTriangleMatrix.h"
 
-#endif //PCH_H
+#endif  // PCH_H

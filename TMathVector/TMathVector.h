@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#include <utility>
 #include <exception>
 #include <initializer_list>
 
@@ -11,7 +12,8 @@ class TMathVector : public TVector<T> {
   size_t _start_index;
 
  public:
-  TMathVector(size_t size = 0);       // конструктор по размеру + по умолчанию
+  // Конструктор по размеру + по умолчанию.
+  explicit TMathVector(size_t size = 0);
   TMathVector(size_t size, T* data);  // конструктор по размеру + по умолчанию
   TMathVector(
       std::initializer_list<T> list);  // конструктор по списку инициализации
@@ -26,13 +28,13 @@ class TMathVector : public TVector<T> {
   ~TMathVector() = default;
 
   TMathVector<T> operator*(double val) const;  // Умножение на скаляр
-  TMathVector<T>& operator*=(double val);  // Умножение на скаляр
+  TMathVector<T>& operator*=(double val);      // Умножение на скаляр
 
   T operator*(
       const TMathVector<T>& other) const;  // Скалярное умножение на вектор
 
   TMathVector<T> operator+(
-      const TMathVector<T>& other) const;  // Сложение векторов
+      const TMathVector<T>& other) const;                   // Сложение векторов
   TMathVector<T>& operator+=(const TMathVector<T>& other);  // Сложение векторов
 
   TMathVector<T> operator-(
@@ -83,11 +85,11 @@ TMathVector<T>::TMathVector(std::initializer_list<T> list) : TVector<T>(list) {
 
 template <typename T>
 TMathVector<T> TMathVector<T>::operator*(double val) const {
-  TMathVector<T> copy((*this));
+  TMathVector<T> result((*this));
   for (size_t i = 0; i < (*this).size(); i++) {
-    copy[i] *= val;
+    result[i] *= val;
   }
-  return copy;
+  return result;
 }
 
 template <typename T>
@@ -112,8 +114,8 @@ T TMathVector<T>::operator*(const TMathVector<T>& other) const {
 
 template <typename T>
 TMathVector<T> TMathVector<T>::operator+(const TMathVector<T>& other) const {
-  TMathVector<T> copy((*this));
-  return copy += (other);
+  TMathVector<T> result((*this));
+  return result += (other);
 }
 
 template <typename T>
@@ -129,8 +131,8 @@ TMathVector<T>& TMathVector<T>::operator+=(const TMathVector<T>& other) {
 
 template <typename T>
 TMathVector<T> TMathVector<T>::operator-(const TMathVector<T>& other) const {
-  TMathVector<T> copy((*this));
-  return copy -= (other);
+  TMathVector<T> result((*this));
+  return result -= (other);
 }
 
 template <typename T>

@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <utility>
 
 #ifdef TTRIANGLEMATRIX_TESTS
 #include "../LabMatrix/TTriangleMatrix.h"
@@ -190,4 +191,4 @@ TEST(TTriangleMatrixMath, MatrixMultiplication) {
   TTriangleMatrix<int> D(2, 3);
   EXPECT_THROW(A * D, std::logic_error);
 }
-#endif
+#endif  // TTRIANGLEMATRIX_TESTS

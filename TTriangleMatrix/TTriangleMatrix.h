@@ -1,9 +1,10 @@
 ﻿#pragma once
+#include <utility>
 #include "../LabMatrix/TMathVector.h"
 template <typename T>
 class TTriangleMatrix : private TMathVector<TMathVector<T>> {
  public:
-  TTriangleMatrix(size_t rows = 0, size_t columns = 0);
+  explicit TTriangleMatrix(size_t rows = 0, size_t columns = 0);
   TTriangleMatrix(std::initializer_list<std::initializer_list<T>> list);
   TTriangleMatrix(size_t rows, size_t columns, T** data);
   TTriangleMatrix(const TTriangleMatrix<T>& other) =

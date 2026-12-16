@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <utility>
 #include <exception>
 #include <iostream>
 
@@ -31,7 +32,7 @@ class TMatrix : public TMathVector<TMathVector<Q>> {  // Прямоугольн�
   TMatrix(const TMatrix<Q>& other) = default;  // конструктор копирования
   TMatrix(TMatrix<Q>&& other) noexcept =
       default;  // конструктор с move-семантикой
-  TMatrix(const TMathVector<TMathVector<Q>>& other)
+  explicit TMatrix(const TMathVector<TMathVector<Q>>& other)
       : TMathVector<TMathVector<Q>>(other) {}
   ~TMatrix() = default;
 

@@ -27,6 +27,12 @@ jobs:
           mapfile -t files < <(
             find TVector TMemData TMathVector TMatrix TTriangleMatrix Tests LabMatrix \
               -type f \( -name '*.h' -o -name '*.hpp' -o -name '*.cc' -o -name '*.cpp' \) \
-              ! -path 'LabMatrix/packages/*'
+              ! -path 'LabMatrix/packages/*' \
+              ! -name 'pch.h' ! -name 'pch.cpp'
           )
-          python -m cpplint "${files[@]}"
+          # Keep checks compatible with current project conventions:
+          # no copyright owner is specified; headers use #pragma once; include
+          # paths/PCH ordering follow the MSVC project layout; rand_r is POSIX-only.
+          python -m cpplint \
+            --filter=-legal/copyright,-build/include_subdir,-build/header_guard,-build/include_order,-runtime/threadsafe_fn \
+            "${files[@]}"

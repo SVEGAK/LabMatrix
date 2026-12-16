@@ -1,4 +1,6 @@
 #include "pch.h"
+#include <iostream>
+#include <utility>
 
 #ifdef VECTOR_TESTS
 #include "../LabMatrix/TVector.h"
@@ -886,4 +888,4 @@ TEST(ClassVector, shrink_to_fit_single_element) {
   EXPECT_EQ(v.front_pos(), 0);
   EXPECT_EQ(v.back_pos(), 0);
 }
-#endif
+#endif  // VECTOR_TESTS

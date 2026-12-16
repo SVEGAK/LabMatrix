@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <utility>
 #include <cmath>
 #include <iostream>
 #include <random>
@@ -12,8 +13,10 @@ class TVector {
   TMemData<T> _mem;  // хранилище данных + размер  + вместимость
   size_t _front;     // индекс первого элемента
   size_t _back;      // индекс последнего элемента
+
  public:
-  TVector(size_t size = 0);           // конструктор по размеру + по умолчанию
+  // Конструктор по размеру + по умолчанию.
+  explicit TVector(size_t size = 0);
   TVector(std::initializer_list<T>);  // конструктор по списку инициализации
   TVector(T* list, size_t size);      // конструктор инициализации
   TVector(const TVector& other);      // конструктор копирования
@@ -24,7 +27,7 @@ class TVector {
   inline bool is_full() const noexcept;   // проверка на переполнение
 
   inline void compress() noexcept;  // сжатие буфера
-  inline void shrink_to_fit();  // освобожение лишней памяти capacity=size
+  inline void shrink_to_fit();      // освобожение лишней памяти capacity=size
   inline size_t size() const noexcept;      // геттер размера
   inline size_t capacity() const noexcept;  // геттер вместимости
   inline T front() const;                   // геттер первого элемента
@@ -38,14 +41,14 @@ class TVector {
   void push_front(T elem);          // вставка элемента в начало
   void push_back(T elem);           // вставка элемента в конец
   void insert(T elem, size_t pos);  // вставка элемента по позиции
-  void push_when_empty(T elem);  // вспомогательная функция для вставки
+  void push_when_empty(T elem);     // вспомогательная функция для вставки
   inline void
   size_decrease() noexcept;  // вспомогательная функция уменьшения size
   inline void
   size_increase() noexcept;  // вспомогательная функция увеличения size
-  void pop_front();        // удаление элемента из начала
-  void pop_back();         // удаление элемента из конца
-  void erase(size_t pos);  // удаление элемента по позиции
+  void pop_front();          // удаление элемента из начала
+  void pop_back();           // удаление элемента из конца
+  void erase(size_t pos);    // удаление элемента по позиции
   void shuffle() noexcept;
   void quicksort(int low, int high) noexcept;
   int partition(int low, int high) noexcept;
@@ -80,10 +83,10 @@ class TVector {
     return is;
   }
 
-  void push_back_n(const T* values, size_t n);  // вставка в конец n элементов
+  void push_back_n(const T* values, size_t n);   // вставка в конец n элементов
   void push_front_n(const T* values, size_t n);  // вставка в начало n элементов
   void insert_n(size_t pos, const T* values,
-                size_t n);  // вставка в позицию pos n элементов
+                size_t n);             // вставка в позицию pos n элементов
   void erase_n(size_t pos, size_t n);  // удаление n элементов
 };
 
@@ -322,7 +325,7 @@ void TVector<T>::push_front(T elem) {
   if ((is_full()) || (_front == _back) || (_front == 0)) {
     _mem.reset_memory(size() + 1, _front,
                       1);  // увеличиваем на 1 ячейку size + выделяем буфер
-    _front = 0;  // берем элемент перед тем который уже стоит первым
+    _front = 0;            // берем элемент перед тем который уже стоит первым
     _back = (_mem._size > 0) ? _front + size() - 1 : 0;
     _mem._data[_front] = std::move(elem);
     return;
@@ -377,8 +380,8 @@ void TVector<T>::pop_back() {
 }
 
 template <typename T>
-void TVector<T>::erase(size_t pos)  // pos - логический индекс
-{
+// Удаляет элемент по логическому индексу.
+void TVector<T>::erase(size_t pos) {
   if (pos >= size()) {  // size_t беззнаковый тип
     throw std::out_of_range("Pop position must be in [" + std::to_string(0) +
                             ';' + std::to_string(size() - 1) + "].");

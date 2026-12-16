@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <utility>
 #ifdef TMATHVECTOR_TESTS
 
 #include <sstream>
@@ -128,4 +129,4 @@ TEST(TMathVector, arithmetic_operations_maintain_invariant_after_reallocation) {
   EXPECT_THROW(v1 += v3, std::invalid_argument);
 }
 
-#endif
+#endif  // TMATHVECTOR_TESTS

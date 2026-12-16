@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <string>
 
 #ifdef TMATRIX_TESTS
 #include "../LabMatrix/TMatrix.h"
@@ -329,4 +330,4 @@ TEST(TMatrixTest, TransposeNonSquareMatrix) {
   EXPECT_EQ(mat(2, 0), 3);
   EXPECT_EQ(mat(2, 1), 6);
 }
-#endif
+#endif  // TMATRIX_TESTS

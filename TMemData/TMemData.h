@@ -12,7 +12,7 @@ class TMemData {
   size_t _capacity;  // вместимость хранилища
 
  public:
-  TMemData(size_t size = 0);  // конструктор по размеру + по умолчанию
+  explicit TMemData(size_t size = 0);  // конструктор по размеру + по умолчанию
   TMemData(
       std::initializer_list<T> list);   // конструктор по списку инициализации
   TMemData(T* data, size_t size);       // конструктор инициализации
@@ -63,10 +63,8 @@ inline const T* const TMemData<T>::data() const noexcept {
   return _data;
 }
 template <typename T>
-inline void
-TMemData<T>::clear_memory() noexcept  // решил сделать inline, тк функция
-                                      // достаточно маленькая
-{
+// Функция небольшая, поэтому оставлена inline в заголовке.
+inline void TMemData<T>::clear_memory() noexcept {
   delete[] _data;
   _data = nullptr;
   _size = 0;
@@ -93,9 +91,7 @@ TMemData<T>::TMemData(size_t size) {
   }
 }
 template <typename T>
-TMemData<T>::TMemData(std::initializer_list<T> list)
-
-{
+TMemData<T>::TMemData(std::initializer_list<T> list) {
   _size = list.size();
   _capacity = _size;
   _data = new T[_size];
